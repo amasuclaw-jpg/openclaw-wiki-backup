@@ -1,0 +1,634 @@
+{
+  "pageCounts": {
+    "entity": 3,
+    "concept": 2,
+    "source": 0,
+    "synthesis": 2,
+    "report": 6
+  },
+  "claimCount": 37,
+  "claimHealth": {
+    "freshness": {
+      "fresh": 37,
+      "aging": 0,
+      "stale": 0,
+      "unknown": 0
+    },
+    "contested": 0,
+    "lowConfidence": 0,
+    "missingEvidence": 0
+  },
+  "contradictionClusters": [],
+  "pages": [
+    {
+      "id": "concept.design-stack",
+      "title": "Design Stack",
+      "kind": "concept",
+      "path": "concepts/design-stack.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 4,
+      "topClaims": [
+        {
+          "id": "design-stack-three-tools",
+          "text": "Amasu has three design tools: ui-ux-pro-max (systematic), claude-frontend-design (creative), Stitch (fast prototyping)",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "design-default-ui-ux-pro-max",
+          "text": "Default recommendation: ui-ux-pro-max for systematic work; Stitch for speed; claude-frontend-design for distinctive creative direction",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "stitch-mcp-access",
+          "text": "Stitch accessed via OpenClaw acpx MCP bridge; Amasu drives Stitch directly on request",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "TOOLS.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "stitch-watchdog-deployed",
+          "text": "Stitch watchdog deployed (systemd timer) — kills runaway bun processes every 2 hours",
+          "status": "asserted",
+          "evidenceCount": 2,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            },
+            {
+              "sourceId": "TOOLS.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "concept.memory-architecture",
+      "title": "Memory Architecture",
+      "kind": "concept",
+      "path": "concepts/memory-architecture.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 5,
+      "topClaims": [
+        {
+          "id": "memory-two-layer",
+          "text": "Amasu's memory operates in two layers: QMD (active recall) and memory-wiki (compiled belief layer)",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "memory-wiki-rollout",
+              "path": "knowledge/initiatives/memory-wiki-rollout/INIT.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "wiki-owns-beliefs",
+          "text": "memory-wiki owns: structured claims, provenance, contradiction detection, staleness dashboards, machine-readable digests",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "memory-wiki-docs"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "memory-wiki-rollout-oc-019",
+          "text": "memory-wiki rollout is initiative OC-019 in knowledge/initiatives/memory-wiki-rollout/",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "initiative-folder"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "qmd-owns-recall",
+          "text": "QMD owns: semantic search, recall, promotion, dreaming, session bootstrap",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "memory-wiki-docs",
+              "path": "docs.openclaw.ai/plugins/memory-wiki"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "wiki-mode-isolated",
+          "text": "Wiki is currently in isolated mode — no dependency on QMD artifacts; pages seeded manually",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "openclaw-status",
+              "note": "vaultMode: isolated confirmed 2026-04-09"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "entity.amasu",
+      "title": "Amasu",
+      "kind": "entity",
+      "path": "entities/amasu.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 6,
+      "topClaims": [
+        {
+          "id": "amasu-stitch-driven",
+          "text": "Amasu drives Stitch MCP directly on request; Mahya (previous Stitch owner) has been removed",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "amasu-identity",
+          "text": "Amasu is a digital familiar — calm, practical, slightly witty. Operates as Usama's right-hand chief of staff.",
+          "status": "asserted",
+          "evidenceCount": 2,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "SOUL.md"
+            },
+            {
+              "sourceId": "IDENTITY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "amasu-design-three-layer",
+          "text": "Amasu presents all three design tools (ui-ux-pro-max, claude-frontend-design, Stitch) with a recommendation for UI work",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "amasu-backup-repo",
+          "text": "Amasu workspace backed up daily via openclaw-workspace-backup repo (amasuclaw-jpg)",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "TOOLS.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "amasu-primary-model",
+          "text": "Primary model is MiniMax M2.7; falls back to GPT-5.4 then Kilo auto-free",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "entity.enableos",
+      "title": "EnableOS",
+      "kind": "entity",
+      "path": "entities/enableos.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 8,
+      "topClaims": [
+        {
+          "id": "enableos-archetypes-named",
+          "text": "10 core archetypes named in v12 (previously was competitor landscape)",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "playbook-v12",
+              "path": "projects/enableos/playbook/v12/01-INDEX.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "enableos-icp-primary",
+          "text": "EnableOS ICP is transformation/program leads 3–12 months into delivery-stuck engagement, team of 10–20",
+          "status": "asserted",
+          "evidenceCount": 2,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "playbook-v12",
+              "path": "projects/enableos/playbook/v12/01-INDEX.md",
+              "lines": "44-47"
+            },
+            {
+              "sourceId": "landing-page-review",
+              "path": "projects/enableos/copy/variant-2-framework-led/index-v2.html",
+              "note": "Hero copy aligns with ICP framing"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "enableos-icp-unresolved",
+          "text": "ICP has not been narrowed to a single primary buyer persona — multiple audience types still listed without prioritization",
+          "status": "open",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "playbook-v12-review",
+              "note": "v12 still lists audience types without primary buyer decision"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "enableos-framework-led-variant",
+          "text": "Landing page variant 2 (framework-led) is the active direction — frames EnableOS as 'operational excellence framework' not just a team diagnostic",
+          "status": "asserted",
+          "evidenceCount": 2,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "sam-feedback-2026-04-04",
+              "path": "memory/2026-04-04.md"
+            },
+            {
+              "sourceId": "landing-page-variant-2",
+              "path": "projects/enableos/copy/variant-2-framework-led/index-v2.html"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "enableos-playbook-version",
+          "text": "Latest playbook version is v12, received 2026-04-01",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "email-ingest",
+              "path": "projects/enableos/playbook/v12/01-INDEX.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "entity.usama",
+      "title": "Usama",
+      "kind": "entity",
+      "path": "entities/usama.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 6,
+      "topClaims": [
+        {
+          "id": "usama-timezone",
+          "text": "Usama is in Australia/Melbourne timezone",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "USER.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "usama-research-mode-adaptive",
+          "text": "Usama prefers adaptive research intake with context-aware clarifying questions (not generic forms) for research-deep mode",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "usama-preference-brief-default",
+          "text": "Usama prefers brief responses by default; detailed when technical or explicitly requested",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "USER.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "usama-cost-discipline",
+          "text": "Usama prefers efficient pacing, batching of requests, and using cheaper models for simple tasks",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "USER.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "usama-design-three-layer",
+          "text": "Usama wants all three design tools presented with a recommendation for any UI work (ui-ux-pro-max, claude-frontend-design, Stitch)",
+          "status": "asserted",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "report.claim-health",
+      "title": "Claim Health",
+      "kind": "report",
+      "path": "reports/claim-health.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:57:03.957Z",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "report.contradictions",
+      "title": "Contradictions",
+      "kind": "report",
+      "path": "reports/contradictions.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:41:05.948Z",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "report.lint",
+      "title": "Lint Report",
+      "kind": "report",
+      "path": "reports/lint.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "unknown",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "report.low-confidence",
+      "title": "Low Confidence",
+      "kind": "report",
+      "path": "reports/low-confidence.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:41:05.948Z",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "report.open-questions",
+      "title": "Open Questions",
+      "kind": "report",
+      "path": "reports/open-questions.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:41:05.948Z",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "report.stale-pages",
+      "title": "Stale Pages",
+      "kind": "report",
+      "path": "reports/stale-pages.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:57:03.957Z",
+      "claimCount": 0,
+      "topClaims": []
+    },
+    {
+      "id": "synthesis.key-decisions-log",
+      "title": "Key Decisions Log",
+      "kind": "synthesis",
+      "path": "syntheses/key-decisions-log.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 8,
+      "topClaims": [
+        {
+          "id": "decision-single-chat-safety",
+          "text": "Adopted single-chat safety policy with logical split: RESEARCH mode for untrusted intake, ACTION mode for state changes with explicit approval",
+          "status": "resolved",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "decision-landing-variant-2",
+          "text": "EnableOS landing page variant 2 (framework-led) is the active direction",
+          "status": "resolved",
+          "evidenceCount": 2,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "sam-feedback",
+              "path": "memory/2026-04-04.md"
+            },
+            {
+              "sourceId": "cro-review",
+              "path": "projects/enableos/copy/variant-2-framework-led/index-v2.html"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "decision-backup-repo-split",
+          "text": "GitHub split into two lanes: coding-project repos (standard dev) and Amasu continuity (openclaw-workspace-backup) with automation",
+          "status": "resolved",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "decision-mahya-removed",
+          "text": "Mahya removed; Amasu drives Stitch directly via MCP bridge",
+          "status": "resolved",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "MEMORY.md"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        },
+        {
+          "id": "decision-wiki-isolated-mode",
+          "text": "memory-wiki running in isolated mode (not bridge) — manual page seeding, no QMD dependency",
+          "status": "resolved",
+          "evidenceCount": 1,
+          "missingEvidence": false,
+          "evidence": [
+            {
+              "sourceId": "this-session",
+              "note": "Decided 2026-04-09 — bridge mode had 0 artifacts, switched to isolated"
+            }
+          ],
+          "freshnessLevel": "fresh",
+          "lastTouchedAt": "2026-04-09T07:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "synthesis.open-questions",
+      "title": "Open Questions",
+      "kind": "synthesis",
+      "path": "syntheses/open-questions.md",
+      "sourceIds": [],
+      "questions": [],
+      "contradictions": [],
+      "freshnessLevel": "fresh",
+      "lastTouchedAt": "2026-04-09T07:45:00.000Z",
+      "claimCount": 0,
+      "topClaims": []
+    }
+  ]
+}
